@@ -21,7 +21,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           LATEST=$(gh release view -R geoparquet/geoparquet-validator --json tagName --jq .tagName)
-          CURRENT=v$(sed -nE 's/.*version "([^"]+)".*/\1/p' Formula/geoparquet-validator.rb | head -1)
+          CURRENT=$(sed -nE 's#.*/download/(v[0-9.]+)/.*#\1#p' Formula/geoparquet-validator.rb | head -1)
           echo "latest=$LATEST current=$CURRENT"
           echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
           [ "$LATEST" != "$CURRENT" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || echo "changed=false" >> "$GITHUB_OUTPUT"
