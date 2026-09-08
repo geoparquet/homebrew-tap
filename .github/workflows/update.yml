@@ -1,0 +1,35 @@
+name: Follow the latest release
+
+# Once a day, and on demand: if geoparquet-validator has a newer release than the formula, update the
+# formula's version, URLs and checksums and commit. Uses the repository's own token, so no secret.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Compare the formula with the latest release
+        id: cmp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LATEST=$(gh release view -R geoparquet/geoparquet-validator --json tagName --jq .tagName)
+          CURRENT=v$(sed -nE 's/.*version "([^"]+)".*/\1/p' Formula/geoparquet-validator.rb | head -1)
+          echo "latest=$LATEST current=$CURRENT"
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          [ "$LATEST" != "$CURRENT" ] && echo "changed=true" >> "$GITHUB_OUTPUT" || echo "changed=false" >> "$GITHUB_OUTPUT"
+      - if: steps.cmp.outputs.changed == 'true'
+        run: sh update.sh "${{ steps.cmp.outputs.latest }}"
+      - if: steps.cmp.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "geoparquet-validator ${{ steps.cmp.outputs.latest }}"
+          git push
