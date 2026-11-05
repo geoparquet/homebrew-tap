@@ -8,23 +8,23 @@ class GeoparquetValidator < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.2.0/geoparquet-validator-v0.2.0-aarch64-apple-darwin.tar.gz"
-      sha256 "6710267eb3ce06f0ad909ab1271bbf9e6a3ce6a726eaf84f4213bea30977565e"
+      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.3.1/geoparquet-validator-v0.3.1-aarch64-apple-darwin.tar.gz"
+      sha256 "6b4df32496e8ed3839b5b4ff54b5238e36e981882d69413a7771d04df8535c0b"
     end
     on_intel do
-      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.2.0/geoparquet-validator-v0.2.0-x86_64-apple-darwin.tar.gz"
-      sha256 "29299396db661746b53fc7b5feba22c38a18cfd79d66126b9aef7046c5ddeecd"
+      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.3.1/geoparquet-validator-v0.3.1-x86_64-apple-darwin.tar.gz"
+      sha256 "8c1e12475a75e881749d7915729841718d554402843e4abd6d46ce95bbac0366"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.2.0/geoparquet-validator-v0.2.0-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "b2502e2e530f745f9bf256041cb46cde3e06bd7590f4fc282afb04c9847083f5"
+      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.3.1/geoparquet-validator-v0.3.1-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "a01be9ee1ad584c8f1e503acd6e37e8f4f863495b50e5a71ceead12f6f604397"
     end
     on_intel do
-      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.2.0/geoparquet-validator-v0.2.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "d16414b3e2afe5680b6a72118990653e7f5b020b9241fcf99a98f4c86cda92a0"
+      url "https://github.com/geoparquet/geoparquet-validator/releases/download/v0.3.1/geoparquet-validator-v0.3.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "8fddd16f80140836d9cfd4ddb134a7f71fc942995def979ad7ad295821661cef"
     end
   end
 
